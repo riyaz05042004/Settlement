@@ -1,0 +1,34 @@
+-- CREATE TABLE netting.distributor_netting_result (
+--     distributor_id      VARCHAR(100) PRIMARY KEY,
+--     settlement_date     DATE NOT NULL,
+--     net_amount          NUMERIC(18,2) NOT NULL,
+--     total_debit         NUMERIC(18,2),
+--     total_credit        NUMERIC(18,2),
+--     currency            CHAR(3) DEFAULT 'INR',
+--     type                VARCHAR(20) NOT NULL CHECK (type IN ('PAY_IN', 'PAY_OUT')),
+--     status              VARCHAR(20) NOT NULL CHECK (status IN ('NETTED', 'INITIATED', 'SETTLED', 'FAILED')),
+--     calculated_at       TIMESTAMP,
+--     nsece_id            BIGINT,
+--     broker_node_id      VARCHAR(100),
+--     lease_id            VARCHAR(100),
+--     lease_expiry        TIMESTAMP
+-- );
+
+-- CREATE TABLE netting.fund_house_netting_result (
+--     fund_house_id       VARCHAR(100) PRIMARY KEY,
+--     settlement_date     DATE NOT NULL,
+--     net_amount          NUMERIC(18,2) NOT NULL,
+--     currency            CHAR(3) DEFAULT 'INR',
+--     type                VARCHAR(20) NOT NULL CHECK (type IN ('PAY_IN', 'PAY_OUT')),
+--     status              VARCHAR(20) NOT NULL CHECK (status IN ('NETTED', 'INITIATED', 'SETTLED', 'FAILED')),
+--     calculated_at       TIMESTAMP NOT NULL,
+--     nsece_id            BIGINT,
+--     broker_node_id      VARCHAR(100),
+--     lease_id            VARCHAR(100),
+--     lease_expiry        TIMESTAMP
+-- );
+
+-- CREATE INDEX idx_distributor_netting_settlement_date ON netting.distributor_netting_result (settlement_date);
+-- CREATE INDEX idx_distributor_netting_status ON netting.distributor_netting_result (status);
+-- CREATE INDEX idx_fund_house_netting_settlement_date ON netting.fund_house_netting_result (settlement_date);
+-- CREATE INDEX idx_fund_house_netting_status ON netting.fund_house_netting_result (status);
